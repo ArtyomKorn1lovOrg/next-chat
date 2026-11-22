@@ -1,8 +1,8 @@
 'use client';
-import { createContext, useState, type ReactNode, useContext} from 'react';
+
+import { createContext, useState, type ReactNode, useContext } from 'react';
 import { useStore } from 'zustand';
-import createChatStore from '@app/chat/entities/chat/store';
-import type ChatStore from "@app/chat/entities/chat/store/type";
+import { createChatStore, type ChatStore } from '@app/chat/entities/chat/store';
 
 type ChatStoreApi = ReturnType<typeof createChatStore>;
 
@@ -15,19 +15,13 @@ type ChatStoreProviderProps = {
 export const ChatStoreProvider = ({ children }: ChatStoreProviderProps) => {
   const [store] = useState(() => createChatStore());
 
-  return (
-    <ChatStoreContext.Provider value={store}>
-      {children}
-    </ChatStoreContext.Provider>
-  )
+  return <ChatStoreContext.Provider value={store}>{children}</ChatStoreContext.Provider>;
 };
 
 export const useChatStore = <T,>(selector: (store: ChatStore) => T): T => {
   const store = useContext(ChatStoreContext);
   if (!store) {
-    throw new Error(
-      'useChatStore не может использоваться без ChatStoreProvider',
-    );
+    throw new Error('useChatStore не может использоваться без ChatStoreProvider');
   }
   return useStore(store, selector);
-}
+};

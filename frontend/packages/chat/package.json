@@ -40,6 +40,7 @@
   },
   "dependencies": {
     "@app/shared": "workspace:*",
-    "@app/ui": "workspace:*"
+    "@app/ui": "workspace:*",
+    "@app/user": "workspace:*"
   }
 }
